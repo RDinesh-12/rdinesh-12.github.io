@@ -574,40 +574,6 @@ public class PuzzleTriggerNode : MonoBehaviour, IInteractable
         ]
       },
       {
-        id: 'unity-tools',
-        category: 'tools',
-        badge: 'EDITOR TOOLS • PRODUCTIVITY',
-        title: 'Unity Utility GUI & 2D Designer Importer',
-        subtitle: 'Custom C# Editor Classes • Designer Workflow Automation',
-        image: '',
-        customIcon: 'TOOLS',
-        summary: 'Two production C# utility systems built to eliminate repetitive Unity setup work: a Utility GUI class for cleaner dev/debug tooling and a 2D Designer Import Utility class.',
-        highlights: [
-          'Utility GUI Class: Reusable helper layer for structured Inspector drawers, custom Gizmo overlays, and rapid runtime debug HUDs.',
-          '2D Designer Import Utility: Automates sprite import settings (PPU, pivots, compression, naming checks) so designers import 2D art cleanly into Unity 2D.',
-          'Reduced manual artist-to-engineer handoff errors and cut level assembly time across multi-level puzzle pipelines.',
-          'Built with clean separation between Runtime helpers and UnityEditor AssetPostprocessor hooks.'
-        ],
-        code: `// Designer2DImportUtility.cs — Automated Sprite Standards
-#if UNITY_EDITOR
-public class Designer2DImportUtility : AssetPostprocessor
-{
-    void OnPreprocessTexture() {
-        if (!assetPath.Contains("Art/2D_Levels")) return;
-        var imp = (TextureImporter)assetImporter;
-        imp.textureType = TextureImporterType.Sprite;
-        imp.spritePixelsPerUnit = 100f;
-        imp.mipmapEnabled = false;
-    }
-}
-#endif`,
-        pipeline: [
-          'Tech: C#, UnityEditor API, AssetPostprocessor, CustomEditor / GUI Utilities',
-          'Impact: Faster iteration for both programmers and 2D level designers',
-          'Maintainability: Zero-dependency drop-in utility classes reusable across Unity 2D/3D repos'
-        ]
-      },
-      {
         id: 'xr-lab',
         category: 'xr',
         badge: 'UPSKILLING • AR FOUNDATION & XRI',
